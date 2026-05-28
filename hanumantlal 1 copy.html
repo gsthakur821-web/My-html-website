@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GST Invoice</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f2f2f2;
+    padding:20px;
+}
+
+.invoice{
+    width:1000px;
+    margin:auto;
+    background:#fff;
+    border:2px solid #000;
+}
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    padding:8px 15px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.tax{
+    background:#08154d;
+    color:#fff;
+    padding:4px 20px;
+    border-radius:0 0 8px 8px;
+}
+
+.title{
+    text-align:center;
+    font-size:52px;
+    font-weight:bold;
+    color:#08154d;
+    padding:10px;
+}
+
+.sub{
+    text-align:center;
+    border-top:1px solid #000;
+    border-bottom:1px solid #000;
+    padding:8px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.address{
+    text-align:center;
+    font-size:28px;
+    font-weight:bold;
+    padding:10px;
+}
+
+.info{
+    padding:15px;
+    font-size:22px;
+}
+
+.flex{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:15px;
+}
+
+.gstin{
+    border-top:1px solid #000;
+    border-bottom:1px solid #000;
+    padding:10px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    border:1px solid #000;
+    text-align:center;
+    padding:8px;
+    font-size:18px;
+}
+
+input,select{
+    width:100%;
+    border:none;
+    outline:none;
+    text-align:center;
+    font-size:17px;
+    background:transparent;
+}
+
+.desc{
+    text-align:left;
+}
+
+tfoot td{
+    font-weight:bold;
+}
+
+.buttons{
+    text-align:center;
+    margin:15px;
+}
+
+button{
+    background:#08154d;
+    color:#fff;
+    border:none;
+    padding:10px 18px;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+    margin:5px;
+}
+
+.footer{
+    padding:15px;
+    font-size:18px;
+}
+
+.sign{
+    display:flex;
+    justify-content:space-between;
+    margin-top:50px;
+    font-weight:bold;
+}
+
+.no-print{
+    display:table-cell;
+}
+
+.customer-input{
+    border:none !important;
+    background:transparent !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+}
+
+select{
+    appearance:none;
+    -webkit-appearance:none;
+    -moz-appearance:none;
+    background-image:none !important;
+}
+
+@media print{
+
+button{
+    display:none;
+}
+
+.no-print{
+    display:none !important;
+}
+
+body{
+    background:#fff;
+    padding:0;
+}
+
+.invoice{
+    border:none;
+}
+
+.customer-input{
+    border:none !important;
+}
+
+select{
+    appearance:none !important;
+    -webkit-appearance:none !important;
+    -moz-appearance:none !important;
+    background:none !important;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="invoice">
+
+<div class="top">
+
+<div>
+GSTIN No. : 23BUHPT7593P1ZK
+</div>
+
+<div class="tax">
+Tax-Invoice
+</div>
+
+<div>
+मो.: 8982476191
+</div>
+
+</div>
+
+<div class="title">
+श्री हनुमंतलाल ट्रेडर्स
+</div>
+
+<div class="sub">
+लोहा, सरिया, सीमेंट, रेत, गिट्टी, ईंट, मुरम, पत्थर, पेवर ब्लॉक, पेंट, पुट्टी, टाईल्स आदि भवन निर्माण सामग्री के विक्रेता
+</div>
+
+<div class="address">
+पता : रहली, जिला-सागर (म.प्र.) 470227
+</div>
+
+<div class="info">
+
+<div class="flex">
+
+<div style="display:flex;align-items:center;gap:10px;">
+
+<label style="font-weight:bold;">
+बिल क्र.
+</label>
+
+<select
+style="
+font-size:24px;
+font-weight:bold;
+color:red;
+border:none;
+outline:none;
+background:transparent;
+width:80px;
+"
+>
+
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option selected>55</option>
+<option>56</option>
+<option>57</option>
+
+</select>
+
+</div>
+
+<div style="display:flex;align-items:center;gap:10px;">
+
+<label style="font-weight:bold;">
+दिनांक
+</label>
+
+<input
+type="date"
+style="
+border:none;
+outline:none;
+font-size:18px;
+background:transparent;
+width:160px;
+"
+>
+
+</div>
+
+</div>
+
+<div style="margin-top:20px;">
+
+<label style="font-weight:bold;">
+श्रीमान :
+</label>
+
+<input
+type="text"
+placeholder="ग्राहक का नाम"
+class="customer-input"
+style="
+width:75%;
+padding:8px;
+font-size:18px;
+outline:none;
+text-align:left;
+"
+>
+
+</div>
+
+<div style="margin-top:15px;">
+
+<label style="font-weight:bold;">
+पता :
+</label>
+
+<input
+type="text"
+placeholder="पूरा पता लिखें"
+class="customer-input"
+style="
+width:82%;
+padding:8px;
+font-size:18px;
+outline:none;
+text-align:left;
+"
+>
+
+</div>
+
+</div>
+
+<div class="gstin">
+
+GSTIN :
+<input type="text" style="width:250px;">
+
+</div>
+
+<div style="padding:15px;" class="no-print">
+
+<h3>Item Master</h3>
+
+<select id="itemSelect">
+
+<option value="">-- Material Select करें --</option>
+
+<option value="सीमेंट" data-gst="18">सीमेंट - GST 18%</option>
+<option value="रेत" data-gst="5">रेत - GST 5%</option>
+<option value="गिट्टी" data-gst="5">गिट्टी - GST 5%</option>
+<option value="मुरम" data-gst="5">मुरम - GST 5%</option>
+<option value="ईंट" data-gst="5">ईंट - GST 5%</option>
+<option value="सरिया" data-gst="18">सरिया - GST 18%</option>
+<option value="लोहा" data-gst="18">लोहा - GST 18%</option>
+
+</select>
+
+<button onclick="addSelectedItem()">
++ Add Item
+</button>
+
+</div>
+
+<table id="invoiceTable">
+
+<thead>
+
+<tr>
+
+<th>क्र.</th>
+<th>विवरण</th>
+<th>संख्या</th>
+<th>इकाई</th>
+<th>दर ₹</th>
+<th>राशि ₹</th>
+<th>GST %</th>
+<th>CGST ₹</th>
+<th>SGST ₹</th>
+<th>कुल राशि ₹</th>
+<th class="no-print">Delete</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tbody">
+
+</tbody>
+
+<tfoot>
+
+<tr>
+<td colspan="9" style="text-align:right;">योग</td>
+<td id="subtotal">0.00</td>
+<td class="no-print"></td>
+</tr>
+
+<tr>
+<td colspan="9" style="text-align:right;">Total SGST</td>
+<td id="totalsgst">0.00</td>
+<td class="no-print"></td>
+</tr>
+
+<tr>
+<td colspan="9" style="text-align:right;">Total CGST</td>
+<td id="totalcgst">0.00</td>
+<td class="no-print"></td>
+</tr>
+
+<tr>
+<td colspan="9" style="text-align:right;">Total GST</td>
+<td id="totalgst">0.00</td>
+<td class="no-print"></td>
+</tr>
+
+<tr>
+<td colspan="9" style="text-align:right;font-size:22px;">महायोग</td>
+<td id="grandtotal" style="font-size:22px;">0.00</td>
+<td class="no-print"></td>
+</tr>
+
+</tfoot>
+
+</table>
+
+<div class="buttons">
+
+<button onclick="window.print()">
+🖨 Print Invoice
+</button>
+
+</div>
+
+<div class="footer">
+
+<div>
+A/c No. : 41777732559<br>
+BANK : STATE BANK OF INDIA<br>
+IFSC CODE : SBIN0005373
+</div>
+
+<div class="sign">
+
+<div>
+हस्ताक्षर क्रेता
+</div>
+
+<div style="text-align:center;">
+For : श्री हनुमंतलाल ट्रेडर्स<br>
+<img 
+src="data:image/png;base64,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"
+style="
+height:90px;
+display:block;
+margin:auto;
+margin-top:10px;
+margin-bottom:5px;
+"
+>
+Authorize Signature
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function addSelectedItem(){
+
+let select = document.getElementById("itemSelect");
+
+let itemName = select.value;
+
+if(itemName=="") return;
+
+let gst = select.options[select.selectedIndex].dataset.gst;
+
+let tbody = document.getElementById("tbody");
+
+let rowCount = tbody.rows.length + 1;
+
+let row = tbody.insertRow();
+
+row.innerHTML = `
+
+<td>${rowCount}</td>
+
+<td>
+<input type="text" class="desc" value="${itemName}">
+</td>
+
+<td>
+<input type="number" class="qty" value="0">
+</td>
+
+<td>
+<select class="unit">
+
+<option value="घ.मी.">घ.मी.</option>
+<option value="टन">टन</option>
+<option value="बैग">बैग</option>
+<option value="नग">नग</option>
+<option value="फीट">फीट</option>
+<option value="ट्रॉली">ट्रॉली</option>
+
+</select>
+</td>
+
+<td>
+<input type="number" class="rate" value="0">
+</td>
+
+<td>
+<input type="number" class="amount" readonly>
+</td>
+
+<td>
+<input type="number" class="gst" value="${gst}">
+</td>
+
+<td>
+<input type="number" class="cgst" readonly>
+</td>
+
+<td>
+<input type="number" class="sgst" readonly>
+</td>
+
+<td>
+<input type="number" class="total" readonly>
+</td>
+
+<td class="no-print">
+<button onclick="deleteRow(this)">X</button>
+</td>
+
+`;
+
+calculate();
+
+}
+
+function calculate(){
+
+let subtotal = 0;
+let totalCGST = 0;
+let totalSGST = 0;
+let grandTotal = 0;
+
+const rows = document.querySelectorAll("#tbody tr");
+
+rows.forEach((row,index)=>{
+
+row.cells[0].innerText = index + 1;
+
+let qty = parseFloat(row.querySelector(".qty").value) || 0;
+
+let rate = parseFloat(row.querySelector(".rate").value) || 0;
+
+let gst = parseFloat(row.querySelector(".gst").value) || 0;
+
+let amount = qty * rate;
+
+let gstAmount = amount * gst / 100;
+
+let cgst = gstAmount / 2;
+
+let sgst = gstAmount / 2;
+
+let total = amount + gstAmount;
+
+row.querySelector(".amount").value = amount.toFixed(2);
+
+row.querySelector(".cgst").value = cgst.toFixed(2);
+
+row.querySelector(".sgst").value = sgst.toFixed(2);
+
+row.querySelector(".total").value = total.toFixed(2);
+
+subtotal += amount;
+
+totalCGST += cgst;
+
+totalSGST += sgst;
+
+grandTotal += total;
+
+});
+
+document.getElementById("subtotal").innerText = subtotal.toFixed(2);
+
+document.getElementById("totalcgst").innerText = totalCGST.toFixed(2);
+
+document.getElementById("totalsgst").innerText = totalSGST.toFixed(2);
+
+document.getElementById("totalgst").innerText = (totalCGST + totalSGST).toFixed(2);
+
+document.getElementById("grandtotal").innerText = grandTotal.toFixed(2);
+
+}
+
+document.addEventListener("input",calculate);
+
+function deleteRow(btn){
+
+btn.parentElement.parentElement.remove();
+
+calculate();
+
+}
+
+</script>
+
+</body>
+
+</html>

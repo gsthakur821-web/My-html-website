@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PAY RECEIVE DETAIL</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    margin:15px;
+    background:#f2f2f2;
+}
+
+.main{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    overflow:auto;
+}
+
+h2{
+    text-align:center;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+    table-layout:auto;
+}
+
+th,td{
+    border:1px solid black;
+    padding:5px;
+    text-align:center;
+    white-space:nowrap;
+}
+
+input{
+    width:100%;
+    min-width:80px;
+    border:none;
+    text-align:center;
+    outline:none;
+    padding:4px;
+    box-sizing:border-box;
+    background:transparent;
+}
+
+button{
+    padding:8px 15px;
+    margin:5px;
+    border:none;
+    border-radius:5px;
+    color:white;
+    cursor:pointer;
+}
+
+.add{
+    background:green;
+}
+
+.print{
+    background:blue;
+}
+
+.del{
+    background:red;
+}
+
+@media print{
+    button{
+        display:none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+<h2>PAY & RECEIVE DETAIL</h2>
+
+<button class="add" onclick="addRow()">Add Entry</button>
+
+<button class="print" onclick="window.print()">Print</button>
+
+<table id="myTable">
+
+<thead>
+<tr>
+<th>क्र.</th>
+<th>दिनांक</th>
+<th>नाम</th>
+<th>विवरण</th>
+<th>जमा</th>
+<th>निकासी</th>
+<th>बैलेंस</th>
+<th>Delete</th>
+</tr>
+</thead>
+
+<tbody>
+</tbody>
+
+</table>
+
+<h3>
+कुल बैलेंस :
+₹ <span id="total">0</span>
+</h3>
+
+</div>
+
+<script>
+
+let table = document.querySelector("#myTable tbody");
+
+function addRow(data={}){
+
+let row = document.createElement("tr");
+
+row.innerHTML = `
+
+<td></td>
+
+<td>
+<input type="date"
+value="${data.date || ''}"
+onchange="saveData()">
+</td>
+
+<td>
+<input type="text"
+value="${data.name || ''}"
+oninput="autoSize(this);saveData()">
+</td>
+
+<td>
+<input type="text"
+value="${data.detail || ''}"
+oninput="autoSize(this);saveData()">
+</td>
+
+<td>
+<input type="number"
+value="${data.jama || ''}"
+oninput="autoSize(this);saveData()">
+</td>
+
+<td>
+<input type="number"
+value="${data.nikasi || ''}"
+oninput="autoSize(this);saveData()">
+</td>
+
+<td class="bal">0</td>
+
+<td>
+<button class="del"
+onclick="delRow(this)">
+X
+</button>
+</td>
+
+`;
+
+table.appendChild(row);
+
+serial();
+
+calcAll();
+
+}
+
+function serial(){
+
+let rows = table.querySelectorAll("tr");
+
+rows.forEach((r,i)=>{
+r.cells[0].innerHTML = i+1;
+});
+
+}
+
+function calc(el){
+
+let row = el.parentElement.parentElement;
+
+let jama =
+Number(row.cells[4]
+.querySelector("input").value) || 0;
+
+let nikasi =
+Number(row.cells[5]
+.querySelector("input").value) || 0;
+
+let bal = jama - nikasi;
+
+row.querySelector(".bal").innerHTML =
+bal.toFixed(2);
+
+calcAll();
+
+saveData();
+
+}
+
+function calcAll(){
+
+let total = 0;
+
+document.querySelectorAll(".bal")
+.forEach(b=>{
+
+total += Number(b.innerHTML) || 0;
+
+});
+
+document.getElementById("total")
+.innerHTML = total.toFixed(2);
+
+}
+
+function delRow(btn){
+
+btn.parentElement.parentElement.remove();
+
+serial();
+
+calcAll();
+
+saveData();
+
+}
+
+function autoSize(input){
+
+input.style.width = ((input.value.length + 2) * 8) + 'px';
+
+}
+
+function saveData(){
+
+let data = [];
+
+document.querySelectorAll("#myTable tbody tr")
+.forEach(r=>{
+
+data.push({
+
+date:r.cells[1]
+.querySelector("input").value,
+
+name:r.cells[2]
+.querySelector("input").value,
+
+detail:r.cells[3]
+.querySelector("input").value,
+
+jama:r.cells[4]
+.querySelector("input").value,
+
+nikasi:r.cells[5]
+.querySelector("input").value
+
+});
+
+});
+
+localStorage.setItem(
+"payData",
+JSON.stringify(data)
+);
+
+}
+
+function loadData(){
+
+let old =
+localStorage.getItem("payData");
+
+if(old){
+
+JSON.parse(old).forEach(d=>{
+
+addRow(d);
+
+});
+
+setTimeout(()=>{
+
+document.querySelectorAll(
+"#myTable tbody tr"
+).forEach(r=>{
+
+let jama =
+Number(r.cells[4]
+.querySelector("input").value) || 0;
+
+let nikasi =
+Number(r.cells[5]
+.querySelector("input").value) || 0;
+
+r.querySelector(".bal").innerHTML =
+(jama-nikasi).toFixed(2);
+
+autoSize(r.cells[2].querySelector("input"));
+autoSize(r.cells[3].querySelector("input"));
+
+});
+
+calcAll();
+
+},100);
+
+}else{
+
+addRow();
+
+}
+
+}
+
+loadData();
+
+</script>
+
+</body>
+</html>
